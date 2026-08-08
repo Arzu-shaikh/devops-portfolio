@@ -1,26 +1,148 @@
-// Initialize Lucide Icons
+// Antigravity Design & Interactive Web Application Engine
+// Author: Arzu M Shaikh
+
 document.addEventListener('DOMContentLoaded', () => {
   if (window.lucide) {
     lucide.createIcons();
   }
-  initCodeViewer();
+
+  initAmbientCanvas();
+  init3DTilt();
+  initSkillsFilter();
+  initCodeInspector();
   initPipelineSimulator();
   initTopologyExplorer();
-  initTerminalSimulator();
+  initTerminal();
   initModal();
 });
 
-// Source Code Dictionary for Code Viewer Tabs
+// 1. Ambient Background Particle Canvas
+function initAmbientCanvas() {
+  const canvas = document.getElementById('ambientCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const particles = [];
+  const count = Math.min(Math.floor(width / 25), 45);
+
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      radius: Math.random() * 2 + 1,
+      color: Math.random() > 0.5 ? 'rgba(56, 189, 248, ' : 'rgba(168, 85, 247, '
+    });
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < count; i++) {
+      let p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0) p.x = width;
+      if (p.x > width) p.x = 0;
+      if (p.y < 0) p.y = height;
+      if (p.y > height) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = p.color + '0.4)';
+      ctx.fill();
+
+      for (let j = i + 1; j < count; j++) {
+        let p2 = particles[j];
+        let dx = p.x - p2.x;
+        let dy = p.y - p2.y;
+        let dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - dist / 130)})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(render);
+  }
+  render();
+}
+
+// 2. Interactive 3D Spatial Tilt Card
+function init3DTilt() {
+  const tiltCard = document.getElementById('tiltCard');
+  if (!tiltCard) return;
+
+  const wrapper = tiltCard.parentElement;
+
+  wrapper.addEventListener('mousemove', (e) => {
+    const rect = wrapper.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+
+    const rotateX = (-y / rect.height) * 20;
+    const rotateY = (x / rect.width) * 20;
+
+    tiltCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+  });
+
+  wrapper.addEventListener('mouseleave', () => {
+    tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+  });
+}
+
+// 3. Filterable Skills Matrix
+function initSkillsFilter() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const skillCards = document.querySelectorAll('.skill-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+
+      skillCards.forEach(card => {
+        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+}
+
+// 4. Code Inspector Dictionary & Logic
 const CODE_FILES = {
   jenkinsfile: {
     path: 'projects/automated-cicd-pipeline/Jenkinsfile',
     code: `pipeline {
     agent any
+
     environment {
-        DOCKER_IMAGE   = 'arzushaikh/devops-web-app'
-        IMAGE_TAG      = "\${BUILD_NUMBER}"
-        STAGING_SERVER = 'ubuntu@ec2-devops-staging.aws.internal'
+        DOCKER_IMAGE     = 'arzushaikh/devops-web-app'
+        IMAGE_TAG        = "\${BUILD_NUMBER}"
+        CONTAINER_NAME   = 'web-app-container'
+        STAGING_SERVER   = 'ubuntu@ec2-devops-staging.aws.internal'
     }
+
     stages {
         stage('Checkout Source') { steps { checkout scm } }
         stage('Code Verification & Linter') {
@@ -31,7 +153,7 @@ const CODE_FILES = {
         }
         stage('Build Docker Image') {
             steps {
-                sh "docker build -t \${DOCKER_IMAGE}:\${IMAGE_TAG} ."
+                sh "docker build -t \${DOCKER_IMAGE}:\${IMAGE_TAG} -t \${DOCKER_IMAGE}:latest ."
             }
         }
         stage('Deploy to AWS EC2 Staging') {
@@ -172,197 +294,221 @@ resource "aws_subnet" "public_1" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "ssm_policy" {
+resource "aws_iam_role_policy_attachment" "ssm" {
   role       = aws_iam_role.ec2_role.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}`
+  },
+  'tf-s3': {
+    path: 'projects/aws-terraform-iac/modules/s3/main.tf',
+    code: `resource "aws_s3_bucket" "app_storage" {
+  bucket        = "arzu-devops-app-data-prod"
+  force_destroy = true
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "encrypt" {
+  bucket = aws_s3_bucket.app_storage.id
+  rule { apply_server_side_encryption_by_default { sse_algorithm = "AES256" } }
+}
+
+resource "aws_s3_bucket_versioning" "versioning" {
+  bucket = aws_s3_bucket.app_storage.id
+  versioning_configuration { status = "Enabled" }
 }`
   }
 };
 
-// 1. Code Viewer Logic
-function initCodeViewer() {
-  const tabs = document.querySelectorAll('.code-tab');
-  const codeDisplay = document.getElementById('codeDisplay');
-  const filePathBadge = document.getElementById('currentFilePath');
+function initCodeInspector() {
+  const tabBtns = document.querySelectorAll('.code-tab-btn');
+  const codeArea = document.getElementById('codeArea');
+  const activePathTag = document.getElementById('activePathTag');
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
 
-      const fileKey = tab.getAttribute('data-file');
+      const fileKey = btn.getAttribute('data-file');
       if (CODE_FILES[fileKey]) {
-        codeDisplay.textContent = CODE_FILES[fileKey].code;
-        filePathBadge.textContent = CODE_FILES[fileKey].path;
+        codeArea.textContent = CODE_FILES[fileKey].code;
+        activePathTag.textContent = CODE_FILES[fileKey].path;
       }
     });
   });
 
-  // Default display
-  codeDisplay.textContent = CODE_FILES['jenkinsfile'].code;
-}
-
-function switchCodeTab(project) {
-  const viewer = document.getElementById('codeViewer');
-  viewer.scrollIntoView({ behavior: 'smooth' });
-
-  if (project === 'p1') {
-    document.querySelector('.code-tab[data-file="jenkinsfile"]').click();
-  } else {
-    document.querySelector('.code-tab[data-file="tf-main"]').click();
+  if (CODE_FILES['jenkinsfile']) {
+    codeArea.textContent = CODE_FILES['jenkinsfile'].code;
   }
 }
 
-// 2. CI/CD Pipeline Simulator
-let isSimRunning = false;
+function switchCodeTab(fileKey) {
+  const inspector = document.getElementById('codeInspector');
+  if (inspector) inspector.scrollIntoView({ behavior: 'smooth' });
+
+  const targetTab = document.querySelector(`.code-tab-btn[data-file="${fileKey}"]`);
+  if (targetTab) targetTab.click();
+}
+
+// 5. CI/CD Pipeline Simulator
+let isSimulating = false;
 
 function initPipelineSimulator() {
-  const btnRun = document.getElementById('btnRunPipeline');
-  const btnReset = document.getElementById('btnResetPipeline');
+  const btnRun = document.getElementById('btnRunSim');
+  const btnReset = document.getElementById('btnResetSim');
 
-  btnRun.addEventListener('click', runPipelineSimulation);
-  btnReset.addEventListener('click', resetPipeline);
+  if (btnRun) btnRun.addEventListener('click', runPipelineSimulation);
+  if (btnReset) btnReset.addEventListener('click', resetPipelineSim);
 }
 
 async function runPipelineSimulation() {
-  if (isSimRunning) return;
-  isSimRunning = true;
+  if (isSimulating) return;
+  isSimulating = true;
 
-  const globalStatus = document.getElementById('pipelineGlobalStatus');
-  const logsContainer = document.getElementById('consoleLogs');
+  const simStatus = document.getElementById('simStatus');
+  const logStream = document.getElementById('logStream');
 
-  resetPipelineStages();
-  logsContainer.innerHTML = '';
-  globalStatus.textContent = 'Status: Pipeline Execution in Progress...';
-  globalStatus.style.color = '#38bdf8';
+  resetStageCards();
+  logStream.innerHTML = '';
+  simStatus.textContent = 'Status: Jenkins Pipeline Execution in Progress...';
+  simStatus.style.color = '#38bdf8';
 
   const stages = [
     {
-      id: 'stage-1',
+      id: 'sim-stage-1',
       title: 'Checkout & Webhook',
       logs: [
-        '[HOOK] GitHub Webhook received payload commit 8a9d12e by @Arzu-Shaikh',
+        '[HOOK] GitHub Webhook received commit 8a9d12e by @Arzu-Shaikh',
         '[GIT] Cloning repository https://github.com/Arzu-Shaikh/devops-portfolio.git',
-        '[GIT] Checked out revision 8a9d12e (origin/main)'
+        '[GIT] Switched to branch main (Head revision: 8a9d12e)'
       ]
     },
     {
-      id: 'stage-2',
-      title: 'Lint & Security Audit',
+      id: 'sim-stage-2',
+      title: 'Code Audit & Security',
       logs: [
-        '[LINT] Executing ShellCheck on scripts/deploy.sh...',
-        '[SECURITY] Running Trivy vulnerability scan on base Docker images...',
-        '[PASS] 0 Critical vulnerabilities detected in image layers.'
+        '[AUDIT] Checking shell scripts syntax with bash -n...',
+        '[SECURITY] Executing Trivy container vulnerability scanner...',
+        '[PASS] 0 Vulnerabilities found in alpine/nginx layers.'
       ]
     },
     {
-      id: 'stage-3',
+      id: 'sim-stage-3',
       title: 'Build Docker Image',
       logs: [
-        '[DOCKER] Building image arzushaikh/devops-web-app:24',
-        '[DOCKER] Step 1/5: FROM nginx:1.25-alpine',
-        '[DOCKER] Step 2/5: COPY nginx.conf /etc/nginx/',
-        '[DOCKER] Step 3/5: COPY src /usr/share/nginx/html',
-        '[DOCKER] Successfully tagged image: arzushaikh/devops-web-app:latest'
+        '[DOCKER] Building multi-stage Nginx container image...',
+        '[DOCKER] Tagged image: arzushaikh/devops-web-app:24',
+        '[DOCKER] Pushed to local registry successfully.'
       ]
     },
     {
-      id: 'stage-4',
+      id: 'sim-stage-4',
       title: 'Deploy to AWS EC2',
       logs: [
-        '[SSH] Establishing SSH session to ubuntu@ec2-13-127-44-12.ap-south-1.compute.amazonaws.com',
+        '[SSH] Connected to EC2 Ubuntu node via SSH',
         '[DEPLOY] Executing docker-compose up -d --build...',
-        '[DEPLOY] Recreated container: nginx-web-server (running on port 80)',
-        '[DEPLOY] Recreated container: backend-api-service (running on port 3000)'
+        '[DEPLOY] Container nginx-web-server running on port 80 [OK]'
       ]
     },
     {
-      id: 'stage-5',
+      id: 'sim-stage-5',
       title: 'Automated Health Check',
       logs: [
-        '[CHECK] Executing HTTP GET http://localhost:80/health',
+        '[CHECK] Polling http://localhost:80/health...',
         '[CHECK] Received HTTP 200 OK - {"status":"UP","server":"Nginx-Ubuntu-EC2"}',
-        '[SUCCESS] Continuous Deployment pipeline completed successfully in 8.4s!'
+        '[SUCCESS] Jenkins Build #24 Completed Successfully in 7.8s!'
       ]
     }
   ];
 
   for (let stage of stages) {
-    const el = document.getElementById(stage.id);
-    el.classList.add('active');
-    const badge = el.querySelector('.step-badge');
-    badge.textContent = 'Running...';
-    badge.style.color = '#38bdf8';
+    const card = document.getElementById(stage.id);
+    if (!card) continue;
 
-    for (let log of stage.logs) {
-      appendLog(log);
-      await sleep(400);
+    card.classList.add('active');
+    const badge = card.querySelector('.stage-state');
+    if (badge) {
+      badge.textContent = 'Running...';
+      badge.style.color = '#38bdf8';
     }
 
-    el.classList.remove('active');
-    el.classList.add('success');
-    badge.textContent = 'Passed';
-    badge.style.color = '#10b981';
+    for (let log of stage.logs) {
+      appendStreamLog(log);
+      await delay(450);
+    }
+
+    card.classList.remove('active');
+    card.classList.add('success');
+    if (badge) {
+      badge.textContent = 'Passed';
+      badge.style.color = '#10b981';
+    }
   }
 
-  globalStatus.textContent = 'Status: Build #24 Success!';
-  globalStatus.style.color = '#10b981';
-  isSimRunning = false;
+  simStatus.textContent = 'Status: Build #24 Success!';
+  simStatus.style.color = '#10b981';
+  isSimulating = false;
 }
 
-function appendLog(msg) {
-  const logsContainer = document.getElementById('consoleLogs');
+function appendStreamLog(msg) {
+  const logStream = document.getElementById('logStream');
+  if (!logStream) return;
+
   const div = document.createElement('div');
-  div.className = 'log-line';
+  div.className = 'log-row';
 
   if (msg.includes('[SUCCESS]') || msg.includes('[PASS]')) div.className += ' success';
   else if (msg.includes('[HOOK]') || msg.includes('[DOCKER]')) div.className += ' info';
   else if (msg.includes('[SSH]') || msg.includes('[DEPLOY]')) div.className += ' muted';
 
   div.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
-  logsContainer.appendChild(div);
-  logsContainer.scrollTop = logsContainer.scrollHeight;
+  logStream.appendChild(div);
+  logStream.scrollTop = logStream.scrollHeight;
 }
 
-function resetPipeline() {
-  resetPipelineStages();
-  const logsContainer = document.getElementById('consoleLogs');
-  logsContainer.innerHTML = '<div class="log-line text-muted">[INFO] Ready. Click "Trigger GitHub Webhook & Run Pipeline" to test automated deployment flow.</div>';
-  const globalStatus = document.getElementById('pipelineGlobalStatus');
-  globalStatus.textContent = 'Status: Ready to trigger build';
-  globalStatus.style.color = '#94a3b8';
-  isSimRunning = false;
+function resetPipelineSim() {
+  resetStageCards();
+  const logStream = document.getElementById('logStream');
+  if (logStream) {
+    logStream.innerHTML = '<div class="log-row muted">[INFO] Click "Trigger GitHub Webhook & Execute Pipeline" to run automated release process.</div>';
+  }
+  const simStatus = document.getElementById('simStatus');
+  if (simStatus) {
+    simStatus.textContent = 'Status: Ready to trigger build';
+    simStatus.style.color = '#94a3b8';
+  }
+  isSimulating = false;
 }
 
-function resetPipelineStages() {
-  const steps = document.querySelectorAll('.stage-step');
-  steps.forEach(step => {
-    step.classList.remove('active', 'success');
-    const badge = step.querySelector('.step-badge');
-    badge.textContent = 'Pending';
-    badge.style.color = '#64748b';
+function resetStageCards() {
+  const cards = document.querySelectorAll('.sim-stage-card');
+  cards.forEach(card => {
+    card.classList.remove('active', 'success');
+    const badge = card.querySelector('.stage-state');
+    if (badge) {
+      badge.textContent = 'Pending';
+      badge.style.color = '#64748b';
+    }
   });
 }
 
-function clearSimConsole() {
-  document.getElementById('consoleLogs').innerHTML = '';
+function clearSimLogs() {
+  const logStream = document.getElementById('logStream');
+  if (logStream) logStream.innerHTML = '';
 }
 
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
 
-// 3. AWS Topology Inspector
-const NODE_INFO = {
+// 6. AWS Cloud Topology Explorer
+const CLOUD_NODES = {
   ec2: {
-    title: 'AWS EC2 Instance (Web Server)',
+    title: 'AWS EC2 Instance (Ubuntu Node)',
     type: 'aws_instance.web_server',
-    desc: 'Ubuntu 22.04 LTS compute node hosting Nginx reverse proxy & Docker Compose environment.',
+    desc: 'Ubuntu 22.04 LTS compute node hosting Nginx web proxy & Docker Compose environment.',
     code: `resource "aws_instance" "web_server" {
-  ami                  = "ami-099720109477" # Ubuntu 22.04 LTS
-  instance_type        = "t3.micro"
-  subnet_id            = module.vpc.public_subnet_ids[0]
-  user_data            = file("scripts/user_data.sh")
+  ami           = "ami-099720109477"
+  instance_type = "t3.micro"
+  subnet_id     = module.vpc.public_subnet_ids[0]
+  user_data     = file("scripts/user_data.sh")
 }`
   },
   igw: {
@@ -374,10 +520,10 @@ const NODE_INFO = {
   tags   = { Name = "production-igw" }
 }`
   },
-  db: {
-    title: 'Internal Microservices Node',
-    type: 'docker_compose_services',
-    desc: 'Backend Node API and Redis Cache isolated within bridge network.',
+  micro: {
+    title: 'Backend Microservices Node',
+    type: 'docker_compose_stack',
+    desc: 'Backend Node API and Redis Cache isolated within internal bridge network.',
     code: `services:
   api:
     image: node:20-alpine
@@ -385,92 +531,92 @@ const NODE_INFO = {
     image: redis:7-alpine`
   },
   s3: {
-    title: 'AWS S3 Data Storage Bucket',
+    title: 'AWS S3 Data Bucket',
     type: 'aws_s3_bucket.app_storage',
-    desc: 'Secure object storage bucket equipped with AES256 server-side encryption & versioning.',
+    desc: 'Secure object storage equipped with AES256 server-side encryption & versioning.',
     code: `resource "aws_s3_bucket" "app_storage" {
   bucket = "arzu-devops-app-data-prod"
 }
-resource "aws_s3_bucket_server_side_encryption_configuration" "encrypt" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "enc" {
   rule { apply_server_side_encryption_by_default { sse_algorithm = "AES256" } }
 }`
   },
   iam: {
-    title: 'IAM Roles & SSM Profile',
+    title: 'IAM Least-Privilege Role',
     type: 'aws_iam_role.ec2_role',
-    desc: 'Least-privilege security identity allowing EC2 instance to read S3 and receive SSM management.',
+    desc: 'Security policy attaching AWS SSM Core access and scoped S3 bucket read/write.',
     code: `resource "aws_iam_role" "ec2_role" {
   name = "production-ec2-iam-role"
 }
 resource "aws_iam_role_policy_attachment" "ssm" {
+  role       = aws_iam_role.ec2_role.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }`
   }
 };
 
 function initTopologyExplorer() {
-  inspectNode('ec2');
+  inspectCloudNode('ec2');
 }
 
-function inspectNode(nodeKey) {
-  const info = NODE_INFO[nodeKey];
-  if (!info) return;
+function inspectCloudNode(key) {
+  const data = CLOUD_NODES[key];
+  if (!data) return;
 
-  document.getElementById('inspectTitle').textContent = info.title;
-  document.getElementById('inspectType').textContent = info.type;
-  document.getElementById('inspectDesc').textContent = info.desc;
-  document.getElementById('inspectCode').textContent = info.code;
+  document.getElementById('cloudNodeTitle').textContent = data.title;
+  document.getElementById('cloudNodeType').textContent = data.type;
+  document.getElementById('cloudNodeDesc').textContent = data.desc;
+  document.getElementById('cloudNodeCode').textContent = data.code;
 }
 
-function scrollToTopology() {
-  document.getElementById('topology').scrollIntoView({ behavior: 'smooth' });
-}
+// 7. DevOps CLI Shell Simulator
+function initTerminal() {
+  const input = document.getElementById('cliInput');
+  if (!input) return;
 
-// 4. Interactive DevOps Shell CLI
-function initTerminalSimulator() {
-  const termInput = document.getElementById('termInput');
-
-  termInput.addEventListener('keydown', (e) => {
+  input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
-      const cmd = termInput.value.trim();
-      if (cmd) {
-        processCommand(cmd);
-        termInput.value = '';
+      const val = input.value.trim();
+      if (val) {
+        execCliCommand(val);
+        input.value = '';
       }
     }
   });
 }
 
-function processCommand(cmd) {
-  const history = document.getElementById('termHistory');
+function execCliCommand(cmd) {
+  const historyList = document.getElementById('termHistoryList');
+  if (!historyList) return;
+
   const cmdLower = cmd.toLowerCase().trim();
 
-  // Print prompt command
-  const inputLine = document.createElement('div');
-  inputLine.innerHTML = `<span class="term-prompt">arzu@devops:~$</span> <span>${escapeHtml(cmd)}</span>`;
-  history.appendChild(inputLine);
+  const promptRow = document.createElement('div');
+  promptRow.innerHTML = `<span class="prompt-text">arzu@devops:~$</span> <span>${sanitize(cmd)}</span>`;
+  historyList.appendChild(promptRow);
 
-  const responseLine = document.createElement('div');
-  responseLine.style.marginBottom = '12px';
+  const outRow = document.createElement('div');
+  outRow.style.marginBottom = '12px';
 
   switch (cmdLower) {
     case 'help':
-      responseLine.innerHTML = `
-Available Commands:<br>
-  <span class="cmd-highlight">help</span>           - Show this help menu<br>
-  <span class="cmd-highlight">cat resume</span>     - Display professional summary & contact info<br>
-  <span class="cmd-highlight">docker ps</span>      - View running microservices container state<br>
-  <span class="cmd-highlight">kubectl get pods</span>- View Kubernetes pod status<br>
-  <span class="cmd-highlight">terraform plan</span>  - Inspect IaC infrastructure changes<br>
-  <span class="cmd-highlight">aws s3 ls</span>       - List AWS S3 bucket resources<br>
-  <span class="cmd-highlight">jenkins status</span>  - Check Jenkins build pipeline engine<br>
-  <span class="cmd-highlight">clear</span>           - Clear terminal output
+      outRow.innerHTML = `
+CLI Command List:<br>
+  <span class="cyan-text">help</span>           - Display available shell commands<br>
+  <span class="cyan-text">cat resume</span>     - Display resume summary & contact info<br>
+  <span class="cyan-text">docker ps</span>      - View active microservice container processes<br>
+  <span class="cyan-text">kubectl get pods</span>- View Kubernetes pod status<br>
+  <span class="cyan-text">terraform plan</span>  - View Terraform IaC resource provisions<br>
+  <span class="cyan-text">aws s3 ls</span>       - List S3 buckets<br>
+  <span class="cyan-text">jenkins status</span>  - Check Jenkins CI/CD pipeline engine<br>
+  <span class="cyan-text">sysinfo</span>         - Display workstation system specs<br>
+  <span class="cyan-text">clear</span>           - Clear terminal history
       `;
       break;
 
     case 'cat resume':
     case 'cat resume.txt':
-      responseLine.innerHTML = `
+      outRow.innerHTML = `
 <strong>ARZU M SHAIKH</strong> | DevOps & Cloud Engineer (Pune, MH)<br>
 Email: arzushaikh070@gmail.com | Phone: +91 7755995136<br>
 GitHub: github.com/Arzu-Shaikh<br>
@@ -479,73 +625,75 @@ Skills: AWS, Docker, Kubernetes, Jenkins, Terraform, Python, Bash, Nginx, Linux.
       break;
 
     case 'docker ps':
-      responseLine.innerHTML = `
+      outRow.innerHTML = `
 CONTAINER ID   IMAGE                        COMMAND                  STATUS         PORTS<br>
-a1b2c3d4e5f6   nginx:1.25-alpine            "nginx -g 'daemon off"   Up 14 hours    0.0.0.0:80->80/tcp<br>
-f6e5d4c3b2a1   node:20-alpine               "node server.js"         Up 14 hours    3000/tcp<br>
-9876543210ab   redis:7-alpine               "redis-server"           Up 14 hours    6379/tcp
+a1b2c3d4e5f6   nginx:1.25-alpine            "nginx -g 'daemon off"   Up 18 hours    0.0.0.0:80->80/tcp<br>
+f6e5d4c3b2a1   node:20-alpine               "node server.js"         Up 18 hours    3000/tcp<br>
+9876543210ab   redis:7-alpine               "redis-server"           Up 18 hours    6379/tcp
       `;
-      responseLine.style.color = '#10b981';
+      outRow.style.color = '#10b981';
       break;
 
     case 'kubectl get pods':
-      responseLine.innerHTML = `
+      outRow.innerHTML = `
 NAME                                READY   STATUS    RESTARTS   AGE<br>
 web-app-deployment-7f89b9d4-x2p1    1/1     Running   0          2d<br>
 backend-api-deployment-5c46e1-9km2  1/1     Running   0          2d<br>
 redis-master-0                      1/1     Running   0          5d
       `;
-      responseLine.style.color = '#38bdf8';
+      outRow.style.color = '#38bdf8';
       break;
 
     case 'terraform plan':
-      responseLine.innerHTML = `
-Terraform used the selected providers to generate the following execution plan:<br>
-  + aws_vpc.main (10.0.0.0/16)<br>
-  + aws_subnet.public_1 (10.0.1.0/24)<br>
-  + aws_instance.web_server (t3.micro)<br>
-  + aws_s3_bucket.app_storage (AES256 Encrypted)<br><br>
+      outRow.innerHTML = `
+Terraform execution plan generated:<br>
+  + module.vpc.aws_vpc.main (10.0.0.0/16)<br>
+  + module.ec2.aws_instance.web_server (t3.micro)<br>
+  + module.s3.aws_s3_bucket.app_storage (AES256)<br><br>
 Plan: 6 to add, 0 to change, 0 to destroy.
       `;
-      responseLine.style.color = '#eab308';
+      outRow.style.color = '#eab308';
       break;
 
     case 'aws s3 ls':
-      responseLine.innerHTML = `
-2026-08-08 10:30:00 arzu-devops-app-data-a8f21e<br>
+      outRow.innerHTML = `
+2026-08-08 10:30:00 arzu-devops-app-data-prod<br>
 2026-08-08 10:30:05 arzu-devops-tfstate-bucket
       `;
       break;
 
     case 'jenkins status':
-      responseLine.innerHTML = `
+      outRow.innerHTML = `
 Jenkins Engine v2.440 | Status: Active (Running)<br>
-Pipeline: Automated-CICD-Pipeline-Build-#24 [SUCCESS]<br>
-Trigger: GitHub Webhook (Push Event)
+Pipeline: Automated-CICD-Pipeline-Build-#24 [SUCCESS]
       `;
-      responseLine.style.color = '#a855f7';
+      outRow.style.color = '#a855f7';
+      break;
+
+    case 'sysinfo':
+    case 'uname -a':
+      outRow.innerHTML = `Linux arzu-devops-workstation 6.5.0-ubuntu-generic #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux`;
       break;
 
     case 'clear':
-      history.innerHTML = '';
+      historyList.innerHTML = '';
       return;
 
     default:
-      responseLine.innerHTML = `bash: command not found: ${escapeHtml(cmd)}. Type <span class="cmd-highlight">help</span> for assistance.`;
-      responseLine.style.color = '#ef4444';
+      outRow.innerHTML = `bash: command not found: ${sanitize(cmd)}. Type <span class="cyan-text">help</span> for assistance.`;
+      outRow.style.color = '#ef4444';
   }
 
-  history.appendChild(responseLine);
-
-  const termBody = document.getElementById('termBody');
-  termBody.scrollTop = termBody.scrollHeight;
+  historyList.appendChild(outRow);
+  const screen = document.getElementById('termScreen');
+  if (screen) screen.scrollTop = screen.scrollHeight;
 }
 
-function escapeHtml(str) {
+function sanitize(str) {
   return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// 5. Resume Modal & Quick Copy
+// 8. Modal & Copy
 function initModal() {
   const modal = document.getElementById('resumeModal');
   const btnOpen = document.getElementById('btnResumeModal');
@@ -554,21 +702,25 @@ function initModal() {
   if (btnOpen) btnOpen.addEventListener('click', () => modal.classList.add('active'));
   if (btnClose) btnClose.addEventListener('click', () => modal.classList.remove('active'));
 
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.classList.remove('active');
-  });
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+  }
 }
 
-function copyContact() {
-  const info = "Arzu M Shaikh | DevOps & Cloud Engineer | Pune, Maharashtra | +91 7755995136 | arzushaikh070@gmail.com | github.com/Arzu-Shaikh";
-  navigator.clipboard.writeText(info).then(() => {
-    const copyText = document.getElementById('copyText');
-    const old = copyText.innerText;
-    copyText.innerText = "Copied to Clipboard!";
-    copyText.style.color = "#10b981";
-    setTimeout(() => {
-      copyText.innerText = old;
-      copyText.style.color = "";
-    }, 2000);
+function copyContactInfo() {
+  const text = "Arzu M Shaikh | DevOps & Cloud Engineer | Pune, Maharashtra | +91 7755995136 | arzushaikh070@gmail.com | github.com/Arzu-Shaikh";
+  navigator.clipboard.writeText(text).then(() => {
+    const label = document.getElementById('copyLabel');
+    if (label) {
+      const old = label.textContent;
+      label.textContent = "Copied to Clipboard!";
+      label.style.color = "#10b981";
+      setTimeout(() => {
+        label.textContent = old;
+        label.style.color = "";
+      }, 2000);
+    }
   });
 }

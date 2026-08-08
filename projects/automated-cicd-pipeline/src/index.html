@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microservice Web Portal | Automated DevOps CI/CD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <div class="status-badge"><span class="dot"></span> Live on AWS EC2</div>
+    <h1>Automated Microservice Portal</h1>
+    <p>Containerized application deployed automatically via Jenkins CI/CD, Docker Compose, and Nginx on AWS Ubuntu Instance.</p>
+    
+    <div class="metrics-grid">
+      <div class="metric">
+        <span class="label">Server Status</span>
+        <span class="value green" id="statusVal">HTTP 200 OK</span>
+      </div>
+      <div class="metric">
+        <span class="label">Container Engine</span>
+        <span class="value">Docker Compose</span>
+      </div>
+      <div class="metric">
+        <span class="label">CI/CD Engine</span>
+        <span class="value">Jenkins Automated</span>
+      </div>
+      <div class="metric">
+        <span class="label">Uptime</span>
+        <span class="value" id="uptimeVal">Calculating...</span>
+      </div>
+    </div>
+
+    <button onclick="checkHealth()">Ping Server Health Endpoint</button>
+    <div id="output" class="output-box">Ready...</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

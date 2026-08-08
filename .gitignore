@@ -1,0 +1,19 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!terraform.tfvars.example
+.terraform.lock.hcl
+
+# Docker & Logs
+*.log
+web-logs/
+redis-data/
+
+# Node / OS / IDE
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

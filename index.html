@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arzu M Shaikh - DevOps & Cloud Engineer Portfolio. Pune-based E&TC graduate with AWS, Docker, Kubernetes, Jenkins, and Terraform expertise.">
+  <meta name="author" content="Arzu M Shaikh">
+  <title>Arzu M Shaikh | DevOps & Cloud Engineer Portfolio</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-accent">&lt;</span>Arzu.DevOps<span class="logo-accent">/&gt;</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#simulator" class="nav-link highlight-link">CI/CD Simulator</a></li>
+        <li><a href="#terminal" class="nav-link">CLI Shell</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-sm btn-outline" id="btnResumeModal">
+          <i data-lucide="file-text"></i> Resume PDF
+        </button>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation Menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section" id="hero">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="pulse-dot"></span> Available for Entry-Level DevOps & Cloud Roles
+        </div>
+        <h1 class="hero-title">
+          Hi, I'm <span class="gradient-text">Arzu M Shaikh</span>
+        </h1>
+        <h2 class="hero-subtitle">DevOps & Cloud Engineer</h2>
+        <p class="hero-desc">
+          Pune-based E&TC graduate with hands-on experience in <strong>AWS Infrastructure</strong>, <strong>CI/CD Automation</strong>, <strong>Containerization (Docker/K8s)</strong>, and <strong>Terraform IaC</strong>. Automation-first mindset dedicated to maximizing uptime and deployment velocity.
+        </p>
+
+        <div class="hero-meta-items">
+          <div class="meta-item"><i data-lucide="map-pin"></i> Pune, Maharashtra</div>
+          <div class="meta-item"><i data-lucide="mail"></i> arzushaikh070@gmail.com</div>
+          <div class="meta-item"><i data-lucide="phone"></i> +91 7755995136</div>
+          <div class="meta-item"><i data-lucide="github"></i> github.com/Arzu-Shaikh</div>
+        </div>
+
+        <div class="hero-cta-buttons">
+          <a href="#projects" class="btn btn-primary">
+            <i data-lucide="layers"></i> Explore Projects
+          </a>
+          <a href="#simulator" class="btn btn-secondary">
+            <i data-lucide="play-circle"></i> Run CI/CD Demo
+          </a>
+          <a href="https://github.com/Arzu-Shaikh" target="_blank" rel="noopener" class="btn btn-icon" title="GitHub Profile">
+            <i data-lucide="github"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Quick Metrics Widget -->
+      <div class="hero-widget glass-card">
+        <div class="widget-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="widget-title">system-health-check.sh</span>
+        </div>
+        <div class="widget-body">
+          <div class="stat-box">
+            <div class="stat-icon cyan"><i data-lucide="cloud"></i></div>
+            <div class="stat-info">
+              <span class="stat-num">AWS Cloud</span>
+              <span class="stat-label">EC2, S3, IAM, VPC</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-icon purple"><i data-lucide="box"></i></div>
+            <div class="stat-info">
+              <span class="stat-num">Docker & K8s</span>
+              <span class="stat-label">Microservice Orchestration</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-icon green"><i data-lucide="git-branch"></i></div>
+            <div class="stat-info">
+              <span class="stat-num">Jenkins & GitHub Actions</span>
+              <span class="stat-label">Automated Release Pipelines</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-icon orange"><i data-lucide="code-2"></i></div>
+            <div class="stat-info">
+              <span class="stat-num">Terraform IaC</span>
+              <span class="stat-label">Declarative Infrastructure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About & Summary Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">01. Overview</span>
+        <h2 class="section-title">Professional Summary</h2>
+      </div>
+
+      <div class="glass-card summary-card">
+        <p class="lead-text">
+          Pune-based <strong>Electronics & Telecommunication Engineering</strong> graduate (2026 batch) from <em>Ajeenkya DY Patil School of Engineering</em> with hands-on DevOps internship experience across AWS infrastructure, CI/CD automation, and Linux system administration.
+        </p>
+        <p>
+          Practical, project-driven exposure to <strong>Docker</strong>, <strong>Kubernetes</strong>, <strong>Jenkins</strong>, <strong>Terraform</strong>, and <strong>Python/Bash scripting</strong>, used to speed up software delivery without sacrificing reliability. Seeking an entry-level DevOps or Cloud Engineering role to apply an automation-first mindset toward improving system uptime and deployment velocity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Section -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">02. Tech Stack</span>
+        <h2 class="section-title">Technical Expertise</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-category glass-card">
+          <div class="category-header">
+            <i data-lucide="cloud" class="category-icon cyan"></i>
+            <h3>Cloud Platforms</h3>
+          </div>
+          <ul class="skill-tags">
+            <li class="tag">AWS EC2</li>
+            <li class="tag">AWS IAM</li>
+            <li class="tag">AWS S3</li>
+            <li class="tag">AWS VPC</li>
+            <li class="tag">Azure VMs</li>
+            <li class="tag">Azure Storage</li>
+          </ul>
+        </div>
+
+        <div class="skill-category glass-card">
+          <div class="category-header">
+            <i data-lucide="container" class="category-icon purple"></i>
+            <h3>Containers & Orchestration</h3>
+          </div>
+          <ul class="skill-tags">
+            <li class="tag">Docker</li>
+            <li class="tag">Docker Compose</li>
+            <li class="tag">Kubernetes</li>
+            <li class="tag">Microservices</li>
+            <li class="tag">Nginx Ingress</li>
+          </ul>
+        </div>
+
+        <div class="skill-category glass-card">
+          <div class="category-header">
+            <i data-lucide="git-merge" class="category-icon green"></i>
+            <h3>CI/CD & Version Control</h3>
+          </div>
+          <ul class="skill-tags">
+            <li class="tag">Jenkins Pipelines</li>
+            <li class="tag">GitHub Actions</li>
+            <li class="tag">Git Branching</li>
+            <li class="tag">PR Code Reviews</li>
+            <li class="tag">GitHub Webhooks</li>
+          </ul>
+        </div>
+
+        <div class="skill-category glass-card">
+          <div class="category-header">
+            <i data-lucide="terminal" class="category-icon orange"></i>
+            <h3>IaC & Automation Scripting</h3>
+          </div>
+          <ul class="skill-tags">
+            <li class="tag">Terraform</li>
+            <li class="tag">Bash / Shell</li>
+            <li class="tag">Python Scripting</li>
+            <li class="tag">HCL Modules</li>
+          </ul>
+        </div>
+
+        <div class="skill-category glass-card">
+          <div class="category-header">
+            <i data-lucide="network" class="category-icon blue"></i>
+            <h3>OS & Networking</h3>
+          </div>
+          <ul class="skill-tags">
+            <li class="tag">Linux (Ubuntu)</li>
+            <li class="tag">TCP/IP & Subnetting</li>
+            <li class="tag">DNS Management</li>
+            <li class="tag">Nginx Web Server</li>
+            <li class="tag">SSH & Firewalls</li>
+          </ul>
+        </div>
+
+        <div class="skill-category glass-card">
+          <div class="category-header">
+            <i data-lucide="database" class="category-icon yellow"></i>
+            <h3>Databases & Monitoring</h3>
+          </div>
+          <ul class="skill-tags">
+            <li class="tag">MySQL</li>
+            <li class="tag">Redis</li>
+            <li class="tag">System Health Check</li>
+            <li class="tag">Log Troubleshooting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Experience Section -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">03. Career Journey</span>
+        <h2 class="section-title">Professional Experience</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item glass-card">
+          <div class="timeline-badge"><i data-lucide="briefcase"></i></div>
+          <div class="timeline-content">
+            <div class="exp-header">
+              <div>
+                <h3 class="role-title">AWS DevOps Engineer Intern</h3>
+                <h4 class="company-title"><i data-lucide="building"></i> Sami Infotech, Pune</h4>
+              </div>
+              <span class="exp-date"><i data-lucide="calendar"></i> Jan 2025 – Jun 2025</span>
+            </div>
+
+            <ul class="exp-bullets">
+              <li>
+                <i data-lucide="check-circle-2" class="bullet-icon"></i>
+                <span>Provisioned and managed core AWS resources (EC2, S3, IAM, VPC) for internal development and testing environments, working alongside senior engineers on network segmentation and access control.</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2" class="bullet-icon"></i>
+                <span>Built and maintained Jenkins pipelines automating build, test, and deployment stages, cutting manual release effort and shortening the team's feedback loop.</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2" class="bullet-icon"></i>
+                <span>Containerized application services with Docker and Docker Compose, contributing to early Kubernetes deployments as the team moved toward service orchestration.</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2" class="bullet-icon"></i>
+                <span>Handled day-to-day Linux (Ubuntu) server administration—user/permission management, package installs, and routine health checks—writing Bash/Python scripts to automate backups and environment setup.</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2" class="bullet-icon"></i>
+                <span>Managed Git/GitHub workflows for the team, from branching strategy to reviewing pull requests before deployments went out.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education & Certifications Card -->
+      <div class="edu-cert-grid">
+        <div class="glass-card edu-card">
+          <div class="card-icon"><i data-lucide="graduation-cap"></i></div>
+          <h3>Education</h3>
+          <h4 class="edu-degree">B.E., Electronics & Telecommunication Engineering</h4>
+          <p class="edu-school">Ajeenkya DY Patil School of Engineering, Pune</p>
+          <span class="edu-year">2022 – 2026 (Final Year Batch)</span>
+        </div>
+
+        <div class="glass-card cert-card">
+          <div class="card-icon"><i data-lucide="award"></i></div>
+          <h3>Certifications & Training</h3>
+          <ul class="cert-list">
+            <li>
+              <i data-lucide="shield-check" class="cert-check"></i>
+              <div>
+                <strong>AWS Cloud Fundamentals</strong>
+                <span>Training & Certification</span>
+              </div>
+            </li>
+            <li>
+              <i data-lucide="shield-check" class="cert-check"></i>
+              <div>
+                <strong>CCNA (Cisco Certified Network Associate)</strong>
+                <span>Networking Fundamentals</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Technical Projects Section -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">04. Portfolio Projects</span>
+        <h2 class="section-title">Technical Projects & Codebase</h2>
+      </div>
+
+      <div class="projects-list">
+        <!-- Project 1 Card -->
+        <div class="project-card glass-card">
+          <div class="project-header">
+            <div class="project-badge">Project 01</div>
+            <h3>Automated CI/CD Pipeline & Web Server Deployment</h3>
+            <p class="project-tech-stack">Docker, Docker Compose, Jenkins, Nginx, Bash, GitHub Webhooks, AWS EC2</p>
+          </div>
+
+          <p class="project-desc">
+            Designed an end-to-end CI/CD pipeline automating build, static code audit, container security scan, and deployment for a multi-tier web application, with GitHub webhooks triggering Jenkins builds automatically on every commit. Deployed a containerized Nginx environment via Docker Compose to an AWS EC2 (Ubuntu) instance over SSH, keeping dev and production environments in parity.
+          </p>
+
+          <div class="project-actions">
+            <button class="btn btn-sm btn-primary" onclick="switchCodeTab('p1')">
+              <i data-lucide="code"></i> View Code Files
+            </button>
+            <a href="#simulator" class="btn btn-sm btn-secondary">
+              <i data-lucide="play"></i> Run Interactive Simulation
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 2 Card -->
+        <div class="project-card glass-card">
+          <div class="project-header">
+            <div class="project-badge">Project 02</div>
+            <h3>Cloud Infrastructure Provisioning via Infrastructure as Code (IaC)</h3>
+            <p class="project-tech-stack">Terraform, AWS (VPC, EC2, S3, IAM), Bash, HCL Modules</p>
+          </div>
+
+          <p class="project-desc">
+            Provisioned a highly available, modular AWS architecture with Terraform, including EC2 compute nodes and custom Multi-AZ VPC subnets, eliminating configuration drift from manual setup. Hardened the cloud environment with IAM least-privilege roles, custom security groups, AES256 encrypted S3 buckets, and firewall security rules.
+          </p>
+
+          <div class="project-actions">
+            <button class="btn btn-sm btn-primary" onclick="switchCodeTab('p2')">
+              <i data-lucide="code"></i> View Code Files
+            </button>
+            <button class="btn btn-sm btn-secondary" onclick="scrollToTopology()">
+              <i data-lucide="network"></i> View AWS Topology
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Inspector Viewer -->
+      <div class="code-viewer-container glass-card" id="codeViewer">
+        <div class="code-viewer-header">
+          <div class="tab-buttons" id="codeTabs">
+            <button class="code-tab active" data-file="jenkinsfile">Jenkinsfile</button>
+            <button class="code-tab" data-file="compose">docker-compose.yml</button>
+            <button class="code-tab" data-file="nginx">nginx.conf</button>
+            <button class="code-tab" data-file="deploy">deploy.sh</button>
+            <button class="code-tab" data-file="tf-main">main.tf</button>
+            <button class="code-tab" data-file="tf-vpc">modules/vpc/main.tf</button>
+            <button class="code-tab" data-file="tf-iam">modules/iam/main.tf</button>
+          </div>
+          <span class="file-path-badge" id="currentFilePath">projects/automated-cicd-pipeline/Jenkinsfile</span>
+        </div>
+        <div class="code-body">
+          <pre><code id="codeDisplay">Loading source code...</code></pre>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive CI/CD Pipeline Simulator -->
+  <section class="section" id="simulator">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">05. Live Interactive Demo</span>
+        <h2 class="section-title">Jenkins CI/CD Pipeline Simulator</h2>
+      </div>
+
+      <div class="simulator-card glass-card">
+        <div class="sim-controls">
+          <button class="btn btn-primary" id="btnRunPipeline">
+            <i data-lucide="play"></i> Trigger GitHub Webhook & Run Pipeline
+          </button>
+          <button class="btn btn-outline" id="btnResetPipeline">
+            <i data-lucide="rotate-ccw"></i> Reset Pipeline
+          </button>
+          <div class="sim-status" id="pipelineGlobalStatus">Status: Ready to trigger build</div>
+        </div>
+
+        <!-- Pipeline Stages Visualizer -->
+        <div class="pipeline-stages">
+          <div class="stage-step" id="stage-1">
+            <div class="step-icon"><i data-lucide="git-pull-request"></i></div>
+            <div class="step-title">1. Checkout & Webhook</div>
+            <span class="step-badge">Pending</span>
+          </div>
+          <div class="stage-arrow"><i data-lucide="chevron-right"></i></div>
+
+          <div class="stage-step" id="stage-2">
+            <div class="step-icon"><i data-lucide="shield-check"></i></div>
+            <div class="step-title">2. Lint & Audit</div>
+            <span class="step-badge">Pending</span>
+          </div>
+          <div class="stage-arrow"><i data-lucide="chevron-right"></i></div>
+
+          <div class="stage-step" id="stage-3">
+            <div class="step-icon"><i data-lucide="box"></i></div>
+            <div class="step-title">3. Docker Build</div>
+            <span class="step-badge">Pending</span>
+          </div>
+          <div class="stage-arrow"><i data-lucide="chevron-right"></i></div>
+
+          <div class="stage-step" id="stage-4">
+            <div class="step-icon"><i data-lucide="server"></i></div>
+            <div class="step-title">4. Deploy EC2 Nginx</div>
+            <span class="step-badge">Pending</span>
+          </div>
+          <div class="stage-arrow"><i data-lucide="chevron-right"></i></div>
+
+          <div class="stage-step" id="stage-5">
+            <div class="step-icon"><i data-lucide="activity"></i></div>
+            <div class="step-title">5. Health Check</div>
+            <span class="step-badge">Pending</span>
+          </div>
+        </div>
+
+        <!-- Live Streaming Console Output -->
+        <div class="sim-console">
+          <div class="console-header">
+            <span><i data-lucide="terminal"></i> Jenkins Build Console Output (#24)</span>
+            <span class="console-clear" onclick="clearSimConsole()">Clear</span>
+          </div>
+          <div class="console-logs" id="consoleLogs">
+            <div class="log-line text-muted">[INFO] Ready. Click "Trigger GitHub Webhook & Run Pipeline" to test automated deployment flow.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWS Infrastructure Topology Explorer -->
+  <section class="section" id="topology">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">06. Cloud Architecture</span>
+        <h2 class="section-title">AWS Terraform Topology Explorer</h2>
+      </div>
+
+      <div class="topology-container glass-card">
+        <div class="topology-canvas">
+          <div class="cloud-region">
+            <div class="region-label"><i data-lucide="cloud"></i> AWS Region: ap-south-1 (Mumbai / Pune)</div>
+            
+            <div class="vpc-box">
+              <div class="vpc-label"><i data-lucide="shield"></i> Custom VPC (10.0.0.0/16)</div>
+              
+              <div class="subnet-grid">
+                <div class="subnet-box public">
+                  <div class="subnet-title">Public Subnet 1 (10.0.1.0/24)</div>
+                  
+                  <div class="node-box ec2-node" onclick="inspectNode('ec2')">
+                    <i data-lucide="server" class="node-icon"></i>
+                    <div>
+                      <strong>AWS EC2 Instance</strong>
+                      <span>Ubuntu 22.04 LTS (Docker Host)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="subnet-box public">
+                  <div class="subnet-title">Public Subnet 2 (10.0.2.0/24)</div>
+                  
+                  <div class="node-box igw-node" onclick="inspectNode('igw')">
+                    <i data-lucide="globe" class="node-icon"></i>
+                    <div>
+                      <strong>Internet Gateway</strong>
+                      <span>Route 0.0.0.0/0</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="subnet-box private">
+                  <div class="subnet-title">Private Subnet (10.0.10.0/24)</div>
+                  
+                  <div class="node-box db-node" onclick="inspectNode('db')">
+                    <i data-lucide="database" class="node-icon"></i>
+                    <div>
+                      <strong>Internal Microservices</strong>
+                      <span>Backend API & Redis</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Additional Cloud Services -->
+            <div class="external-services">
+              <div class="node-box s3-node" onclick="inspectNode('s3')">
+                <i data-lucide="hard-drive" class="node-icon"></i>
+                <div>
+                  <strong>AWS S3 Storage Bucket</strong>
+                  <span>AES256 Encrypted & Versioned</span>
+                </div>
+              </div>
+
+              <div class="node-box iam-node" onclick="inspectNode('iam')">
+                <i data-lucide="key" class="node-icon"></i>
+                <div>
+                  <strong>IAM Roles & SSM Profile</strong>
+                  <span>Least-Privilege Policy</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="topology-inspector" id="topologyInspector">
+          <div class="inspector-header">
+            <h4 id="inspectTitle">Node Inspector</h4>
+            <span class="badge" id="inspectType">AWS Resource</span>
+          </div>
+          <p id="inspectDesc">Click any cloud component on the diagram to inspect its Terraform code definition and security parameters.</p>
+          <pre><code id="inspectCode"># Select a node to view HCL snippet...</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive DevOps Shell / Terminal -->
+  <section class="section" id="terminal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">07. Interactive CLI</span>
+        <h2 class="section-title">DevOps Shell Simulator</h2>
+      </div>
+
+      <div class="terminal-card glass-card">
+        <div class="terminal-bar">
+          <div class="terminal-controls">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-heading">ubuntu@arzu-devops-workstation:~</span>
+          <span class="terminal-badge">Bash 5.1</span>
+        </div>
+
+        <div class="terminal-body" id="termBody">
+          <div class="term-welcome">
+            Welcome to <strong>Arzu M Shaikh DevOps Terminal Simulator v1.0</strong><br>
+            Type <span class="cmd-highlight">help</span> to list available CLI commands.<br><br>
+          </div>
+
+          <div class="term-history" id="termHistory"></div>
+
+          <div class="term-input-row">
+            <span class="term-prompt">arzu@devops:~$</span>
+            <input type="text" class="term-input" id="termInput" autocomplete="off" spellcheck="false" placeholder="type 'help', 'cat resume', 'docker ps', 'terraform plan'...">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">08. Get In Touch</span>
+        <h2 class="section-title">Let's Connect & Work Together</h2>
+        <p class="section-sub">Actively seeking entry-level DevOps or Cloud Engineering roles in Pune, Maharashtra or remote.</p>
+      </div>
+
+      <div class="contact-card glass-card">
+        <div class="contact-grid">
+          <a href="mailto:arzushaikh070@gmail.com" class="contact-item">
+            <div class="contact-icon"><i data-lucide="mail"></i></div>
+            <div>
+              <span class="contact-label">Email Address</span>
+              <span class="contact-val">arzushaikh070@gmail.com</span>
+            </div>
+          </a>
+
+          <a href="tel:+917755995136" class="contact-item">
+            <div class="contact-icon"><i data-lucide="phone"></i></div>
+            <div>
+              <span class="contact-label">Phone / WhatsApp</span>
+              <span class="contact-val">+91 7755995136</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/Arzu-Shaikh" target="_blank" rel="noopener" class="contact-item">
+            <div class="contact-icon"><i data-lucide="github"></i></div>
+            <div>
+              <span class="contact-label">GitHub Profile</span>
+              <span class="contact-val">github.com/Arzu-Shaikh</span>
+            </div>
+          </a>
+
+          <div class="contact-item" onclick="copyContact()">
+            <div class="contact-icon"><i data-lucide="copy"></i></div>
+            <div>
+              <span class="contact-label">Quick Copy</span>
+              <span class="contact-val" id="copyText">Copy Contact Details</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Arzu M Shaikh. Crafted with modern HTML5, CSS3 Glassmorphism & JavaScript.</p>
+      <p class="footer-sub">Pune, Maharashtra, India | DevOps & Cloud Infrastructure Specialist</p>
+    </div>
+  </footer>
+
+  <!-- Resume PDF Modal -->
+  <div class="modal-overlay" id="resumeModal">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3><i data-lucide="file-text"></i> Resume - Arzu M Shaikh</h3>
+        <button class="modal-close" id="btnCloseModal">&times;</button>
+      </div>
+      <div class="modal-body" id="printableResume">
+        <div class="resume-paper">
+          <h2>ARZU M SHAIKH</h2>
+          <h4>DevOps & Cloud Engineer</h4>
+          <p class="res-contact">Pune, Maharashtra | +91 7755995136 | arzushaikh070@gmail.com | github.com/Arzu-Shaikh</p>
+          <hr>
+          
+          <h3>PROFESSIONAL SUMMARY</h3>
+          <p>Pune-based Electronics & Telecommunication Engineering graduate (2026 batch) with hands-on DevOps internship experience across AWS infrastructure, CI/CD automation, and Linux system administration. Practical, project-driven exposure to Docker, Kubernetes, Jenkins, Terraform, and Python/Bash scripting, used to speed up software delivery without sacrificing reliability. Seeking an entry-level DevOps or Cloud Engineering role to apply an automation-first mindset toward improving system uptime and deployment velocity.</p>
+          
+          <h3>TECHNICAL SKILLS</h3>
+          <p><strong>Cloud Platforms:</strong> AWS (EC2, IAM, S3, VPC), Microsoft Azure (VMs, Storage, App Services — fundamentals)</p>
+          <p><strong>Containerization & Orchestration:</strong> Docker, Docker Compose, Kubernetes</p>
+          <p><strong>CI/CD & Version Control:</strong> Jenkins, GitHub Actions, Git, GitHub (branching, PR reviews)</p>
+          <p><strong>Infrastructure as Code & Scripting:</strong> Terraform, Bash/Shell Scripting, Python</p>
+          <p><strong>OS & Networking:</strong> Linux (Ubuntu), Windows Server, TCP/IP, DNS, Subnetting, Nginx, SSH, Firewall configuration</p>
+          <p><strong>Databases & Monitoring:</strong> MySQL, System Health Monitoring, Log Troubleshooting</p>
+          
+          <h3>CERTIFICATIONS & TRAINING</h3>
+          <p>• AWS Cloud Fundamentals — Training/Certification</p>
+          <p>• CCNA (Cisco Certified Network Associate) — Networking Fundamentals</p>
+          
+          <h3>PROFESSIONAL EXPERIENCE</h3>
+          <p><strong>AWS DevOps Engineer Intern</strong> | Sami Infotech, Pune (Jan 2025 – Jun 2025)</p>
+          <ul>
+            <li>Provisioned and managed core AWS resources (EC2, S3, IAM, VPC) for internal development and testing environments, working alongside senior engineers on network segmentation and access control.</li>
+            <li>Built and maintained Jenkins pipelines automating build, test, and deployment stages, cutting manual release effort and shortening the team's feedback loop.</li>
+            <li>Containerized application services with Docker and Docker Compose, and contributed to early Kubernetes deployments as the team moved toward service orchestration.</li>
+            <li>Handled day-to-day Linux (Ubuntu) server administration — user/permission management, package installs, and routine health checks — while writing Bash/Python scripts to automate backups and environment setup.</li>
+            <li>Managed Git/GitHub workflows for the team, from branching strategy to reviewing pull requests before deployments went out.</li>
+          </ul>
+
+          <h3>TECHNICAL PROJECTS</h3>
+          <p><strong>Automated CI/CD Pipeline & Web Server Deployment</strong> | Docker, Jenkins, Nginx, Bash, GitHub, AWS EC2</p>
+          <ul>
+            <li>Designed an end-to-end CI/CD pipeline automating build, test, and deployment for a multi-tier web application, with GitHub webhooks triggering Jenkins builds automatically on every commit.</li>
+            <li>Deployed a containerized Nginx environment via Docker Compose to an AWS EC2 (Ubuntu) instance over SSH, keeping dev and production environments in parity.</li>
+          </ul>
+
+          <p><strong>Cloud Infrastructure Provisioning via Infrastructure as Code</strong> | Terraform, AWS (VPC, EC2, S3, IAM), Bash</p>
+          <ul>
+            <li>Provisioned a highly available AWS architecture with Terraform, including EC2 instances and custom VPC subnets, eliminating configuration drift from manual setup.</li>
+            <li>Hardened the environment with IAM least-privilege roles, custom security groups, and firewall rules.</li>
+          </ul>
+
+          <h3>EDUCATION</h3>
+          <p><strong>B.E., Electronics & Telecommunication Engineering</strong> | Ajeenkya DY Patil School of Engineering, Pune (2022 – 2026)</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="window.print()"><i data-lucide="printer"></i> Print / Save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
